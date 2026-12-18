@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constelar · Site institucional (rascunho)</title>
+<meta name="description" content="Constelar Hub de Mídias: marketing digital, inteligência artificial, fotografia e filmagem em um só hub criativo.">
+<link rel="icon" href="img/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Harmony';src:url('fonts/harmony.otf') format('opentype');font-display:swap}
+  @font-face{font-family:'Chateau des Oliviers';src:url('fonts/chateau-des-oliviers.ttf') format('truetype');font-display:swap}
+  @font-face{font-family:'Riley Frost';src:url('fonts/riley-frost.otf') format('opentype');font-display:swap}
+  :root{
+    --ouro:#DEA02D; --grafite:#2F2F30; --noite:#1D1D1B; --marfim:#F4EFE6;
+    --champanhe:#F0D9A8; --areia:#D9CFC0; --cinza:#8C877F;
+    --serif:'Harmony', 'Lora', Georgia, serif; --display:'Riley Frost', 'Poppins', sans-serif; --chateau:'Chateau des Oliviers', 'Lora', serif; --sans:'Poppins', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--marfim);background:var(--noite);line-height:1.6;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;color:var(--marfim)}
+  h1{font-size:clamp(2.6rem,6vw,4.5rem)}
+  h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+  h3{font-size:1.4rem;margin-bottom:.5rem}
+  p{margin-bottom:1rem;color:#d9d3c7}
+  .kicker{font-family:var(--display);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);font-weight:500;margin-bottom:1rem;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .alt{background:var(--grafite)}
+  .light{background:var(--marfim);color:var(--noite)}
+  .light h1,.light h2,.light h3{color:var(--noite)}
+  .light p{color:#4a4640}
+  .light .kicker{color:#9a6a12}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(29,29,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(222,160,45,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-family:var(--serif);font-size:1.4rem;color:var(--marfim);display:flex;align-items:center;gap:10px}
+  .logo-full{height:92px;width:auto;display:block;margin:-12px 0}
+  .hero-mark{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(38vw,460px);opacity:.1;z-index:0;pointer-events:none}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{font-size:.9rem;color:#cfc8ba;transition:color .2s}
+  nav a:hover,nav a.active{color:var(--ouro)}
+  .menu-btn{display:none;background:none;border:1px solid rgba(222,160,45,.4);color:var(--ouro);padding:8px 12px;border-radius:6px;font-family:var(--sans);cursor:pointer}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:500;font-size:.95rem;transition:all .2s;cursor:pointer;border:1px solid transparent;font-family:var(--sans)}
+  .btn-ouro{background:var(--ouro);color:var(--noite)}
+  .btn-ouro:hover{background:var(--champanhe)}
+  .btn-line{border-color:var(--ouro);color:var(--ouro);background:transparent}
+  .btn-line:hover{background:rgba(222,160,45,.12)}
+  .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+
+  /* Pages */
+  .page{display:none;animation:fade .4s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Hero */
+  .hero{min-height:calc(100vh - 72px);display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 0;
+    background:radial-gradient(ellipse at 80% 20%,rgba(222,160,45,.18),transparent 55%),var(--noite)}
+  .hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.6;
+    background-image:radial-gradient(circle,var(--ouro) 1px,transparent 1.5px),radial-gradient(circle,var(--champanhe) 1px,transparent 1.5px);
+    background-size:180px 180px,260px 260px;background-position:0 0,90px 130px;mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1 span{color:var(--ouro);font-family:var(--chateau);font-style:normal}
+  .hero .lead{font-size:1.15rem;max-width:620px;color:#e6dfd1}
+
+  /* Grids */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:48px;align-items:center}
+  .card{background:var(--grafite);border:1px solid rgba(222,160,45,.15);border-radius:16px;padding:32px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(222,160,45,.5)}
+  .card .num{font-family:var(--serif);color:var(--ouro);font-size:.95rem;font-style:italic;margin-bottom:12px;display:block}
+  .card ul{list-style:none;margin-top:12px}
+  .card li{padding:6px 0 6px 22px;position:relative;color:#d9d3c7;font-size:.95rem}
+  .card li::before{content:"✦";position:absolute;left:0;color:var(--ouro);font-size:.8rem;top:8px}
+  .light .card{background:#fff;border-color:rgba(29,29,27,.08)}
+  .light .card li{color:#4a4640}
+  .light .card:hover{border-color:var(--ouro)}
+  .area-icon{width:52px;height:52px;border-radius:50%;background:var(--ouro);display:flex;align-items:center;justify-content:center;color:var(--noite);font-family:var(--serif);font-size:1.3rem;margin-bottom:20px}
+
+  /* Pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(222,160,45,.25)}
+  .pillar{padding:40px 32px 0 0}
+  .pillar h3{color:var(--ouro);font-size:1.6rem;font-style:italic}
+
+  /* Portfolio */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 40px}
+  .filter{background:none;border:1px solid rgba(222,160,45,.4);color:#cfc8ba;padding:8px 18px;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:.85rem}
+  .filter.on,.filter:hover{background:var(--ouro);color:var(--noite);border-color:var(--ouro)}
+  .case{position:relative;border-radius:16px;overflow:hidden;background:var(--grafite);aspect-ratio:4/5;border:1px solid rgba(222,160,45,.15);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:transform .25s}
+  .case:hover{transform:translateY(-4px)}
+  .case .art{position:absolute;inset:0;background:linear-gradient(160deg,rgba(222,160,45,.25),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 2px,transparent 2px 14px);}
+  .case .art::after{content:"✦";position:absolute;top:24px;right:28px;color:var(--ouro);font-size:1.6rem}
+  .case .tag{position:relative;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  .case h3{position:relative;font-size:1.35rem}
+  .case p{position:relative;font-size:.9rem;margin:0}
+  .case.soon{opacity:.55;border-style:dashed}
+  .case.soon .art{background:none}
+  .case.hidden{display:none}
+  .fmt-title{grid-column:1/-1;font-family:var(--display);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);margin:40px 0 0}
+  .fmt-title.hidden{display:none}
+
+  /* About */
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .value{border-left:2px solid var(--ouro);padding:8px 0 8px 24px}
+  .value h3{color:var(--ouro);font-style:italic}
+
+  /* Insights */
+  .post .meta{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#9a6a12;margin-bottom:12px;display:block}
+  .post h3{font-size:1.25rem}
+
+  /* Contact */
+  form{display:grid;gap:18px}
+  label{display:block;font-size:.85rem;color:#cfc8ba;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(222,160,45,.3);background:var(--grafite);color:var(--marfim);font-family:var(--sans);font-size:.95rem}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro)}
+  textarea{min-height:130px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-info p{font-size:1rem}
+  .contact-info strong{color:var(--ouro);font-weight:500}
+
+  /* CTA band */
+  .band{background:linear-gradient(120deg,var(--ouro),var(--champanhe));color:var(--noite);text-align:center;padding:80px 0}
+  .band h2{color:var(--noite)}
+  .band p{color:#3a2e14}
+  .band .btn-ouro{background:var(--noite);color:var(--marfim)}
+  .band .btn-ouro:hover{background:var(--grafite)}
+
+  footer{background:var(--noite);border-top:1px solid rgba(222,160,45,.15);padding:64px 0 32px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+  .foot h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:16px;font-weight:500}
+  .foot a,.foot p{display:block;color:#bdb6a8;font-size:.9rem;margin-bottom:8px}
+  .copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(222,160,45,.12);font-size:.8rem;color:var(--cinza)}
+
+  @media (max-width:900px){
+    .grid-4{grid-template-columns:1fr 1fr}
+    .grid-3,.pillars,.values{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr;gap:32px}
+    .foot{grid-template-columns:1fr}
+    nav{display:none}
+    nav.open{display:block;position:absolute;top:72px;left:0;right:0;background:var(--noite);padding:24px}
+    nav.open ul{flex-direction:column;gap:18px}
+    .menu-btn{display:block}
+    section{padding:72px 0}
+  }
+  @media (max-width:560px){
+    .grid-4,.row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Constelar Hub de Mídias">
+      <img class="logo-full" src="img/logo-completo-fundo-escuro.png" alt="Constelar Hub de Mídias">
+    </a>
+    <nav id="mainnav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio" data-link="inicio">Início</a></li>
+        <li><a href="#servicos" data-link="servicos">Serviços</a></li>
+        <li><a href="#portfolio" data-link="portfolio">Portfólio</a></li>
+        <li><a href="#sobre" data-link="sobre">Sobre</a></li>
+        <li><a href="#insights" data-link="insights">Insights</a></li>
+        <li><a href="#contato" data-link="contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ INÍCIO ============ -->
+<div class="page" id="inicio">
+  <section class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <img class="hero-mark" src="img/icone-branco.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <span class="kicker">Marketing digital · IA · Fotografia e filmagem</span>
+      <h1>Faça sua marca <span>brilhar.</span></h1>
+      <p class="lead">Um hub criativo onde estratégia, tecnologia e imagem trabalham juntas para a sua marca ser vista, lembrada e procurada.</p>
+      <div class="btns">
+        <a href="#portfolio" class="btn btn-ouro">Ver portfólio</a>
+        <a href="#contato" class="btn btn-line">Solicitar orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <span class="kicker">Quatro frentes, um só hub</span>
+      <h2>Tudo o que sua marca precisa, sem se espalhar por fornecedores.</h2>
+      <div class="grid-4" style="margin-top:48px">
+        <a href="#servicos" class="card"><div class="area-icon">M</div><h3>Marketing digital</h3><p>Estratégia, conteúdo e gestão de redes para marcas que querem crescer com consistência.</p></a>
+        <a href="#servicos" class="card"><div class="area-icon">IA</div><h3>Inteligência artificial</h3><p>Automações, criação com IA e atendimento que funciona 24 horas, sem perder o toque humano.</p></a>
+        <a href="#servicos" class="card"><div class="area-icon">F</div><h3>Fotografia</h3><p>Retratos, produtos e bastidores com direção de arte alinhada à identidade da sua marca.</p></a>
+        <a href="#servicos" class="card"><div class="area-icon">V</div><h3>Filmagem e edição</h3><p>Vídeos para redes, reels e institucionais, do roteiro à legenda.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Por que a Constelar</span>
+      <h2>Ligar os pontos entre criatividade e resultado.</h2>
+      <div class="pillars" style="margin-top:48px">
+        <div class="pillar"><h3>Acolhedora</h3><p>Trabalhamos ao seu lado, como parceiros, com linguagem clara e sem jargão desnecessário.</p></div>
+        <div class="pillar"><h3>Estratégica</h3><p>Cada peça tem objetivo, público e próximo passo definidos antes de ir ao ar.</p></div>
+        <div class="pillar"><h3>Inspiradora</h3><p>Imagem e ritmo que fazem a sua marca ser reconhecida em meio ao ruído.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap grid-2">
+      <div>
+        <span class="kicker">Fale com a gente</span>
+        <h2>Conte o seu projeto e a gente responde.</h2>
+        <p>Diagnóstico inicial sem compromisso. Você sai da conversa com o próximo passo definido.</p>
+      </div>
+      <div class="btns" style="margin-top:0">
+        <a href="https://wa.me/5511912271284" target="_blank" rel="noopener" class="btn btn-ouro">Chamar no WhatsApp</a>
+        <a href="#contato" class="btn btn-line" style="color:var(--noite);border-color:var(--noite)">Enviar mensagem</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <img src="img/icone-principal.png" alt="" aria-hidden="true" style="width:80px;height:auto;margin:0 auto 20px">
+      <h2>Vamos conectar suas ideias?</h2>
+      <p>Conte o que você precisa e a gente desenha o caminho juntos.</p>
+      <div class="btns" style="justify-content:center"><a href="#contato" class="btn btn-ouro">Falar com a Constelar</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SERVIÇOS ============ -->
+<div class="page" id="servicos">
+  <section class="light" style="padding-top:140px">
+    <div class="wrap">
+      <span class="kicker">Serviços</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Quatro frentes que se conversam.</h1>
+      <p style="max-width:640px;margin-top:16px">Você pode contratar uma frente isolada ou juntar todas. Em qualquer caso, o conteúdo nasce de uma estratégia e é reaproveitado em formatos diferentes, para render mais com menos esforço.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-3">
+      <div class="card"><span class="num">01</span><h3>Marketing digital</h3><ul>
+        <li>Planejamento de conteúdo e calendário editorial</li>
+        <li>Gestão de Instagram e LinkedIn</li>
+        <li>Artes para feed, carrossel e stories</li>
+        <li>Identidade visual e manual de marca</li>
+      </ul></div>
+      <div class="card"><span class="num">02</span><h3>Inteligência artificial</h3><ul>
+        <li>Automação de rotinas (redes, e-mail, WhatsApp)</li>
+        <li>Criação de conteúdo com apoio de IA</li>
+        <li>Atendimento automatizado 24/7</li>
+        <li>Apps e ferramentas sob medida</li>
+      </ul></div>
+      <div class="card"><span class="num">03</span><h3>Fotografia</h3><ul>
+        <li>Retratos e ensaios</li>
+        <li>Fotos de produtos e de cardápio</li>
+        <li>Bastidores de empresa e de evento</li>
+        <li>Direção de arte alinhada ao MIV</li>
+      </ul></div>
+      <div class="card"><span class="num">04</span><h3>Filmagem e edição</h3><ul>
+        <li>Reels, stories e vídeos para redes</li>
+        <li>Vídeos institucionais</li>
+        <li>Edição com legendas e identidade visual</li>
+        <li>Roteiro e direção de cena</li>
+      </ul></div>
+      <div class="card"><span class="num">05</span><h3>Consultoria</h3><ul>
+        <li>Diagnóstico de presença digital</li>
+        <li>Posicionamento e tom de voz</li>
+        <li>Plano de crescimento por canal</li>
+      </ul></div>
+      <div class="card"><span class="num">06</span><h3>Pacotes</h3><ul>
+        <li>Marketing + IA para quem está começando</li>
+        <li>Conteúdo completo: foto, vídeo e redes</li>
+        <li>Acompanhamento mensal sob demanda</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Não sabe por onde começar?</h2>
+      <p>Uma conversa de diagnóstico resolve isso. Sem compromisso.</p>
+      <div class="btns" style="justify-content:center"><a href="#contato" class="btn btn-ouro">Pedir diagnóstico</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PORTFÓLIO ============ -->
+<div class="page" id="portfolio">
+  <section style="padding-top:140px">
+    <div class="wrap">
+      <span class="kicker">Portfólio</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Trabalhos reais, de todas as frentes.</h1>
+      <p style="max-width:640px;margin-top:16px">Só publicamos o que tem autorização de quem aparece e de quem contratou. Cases com números só entram quando forem reais e comprovados.</p>
+
+      <div class="filters" role="group" aria-label="Filtrar por área">
+        <button class="filter on" data-filter="all">Todos</button>
+        <button class="filter" data-filter="marketing">Marketing</button>
+        <button class="filter" data-filter="ia">IA</button>
+        <button class="filter" data-filter="foto">Fotografia</button>
+        <button class="filter" data-filter="filme">Filmagem</button>
+      </div>
+
+      <div class="grid-3" id="cases">
+        <h3 class="fmt-title" style="order:1">Publicações de social media</h3>
+        <article class="case" data-area="marketing" style="order:2">
+          <div class="art"></div>
+          <span class="tag">Marketing · Conteúdo</span>
+          <h3>Conteúdo para clientes fixos</h3>
+          <p>Feed, stories e carrosséis produzidos em lote para redes sociais de pequenos negócios.</p>
+        </article>
+        <h3 class="fmt-title" style="order:3">Produções audiovisuais</h3>
+        <article class="case" data-area="marketing filme" style="order:4">
+          <div class="art"></div>
+          <span class="tag">Marketing · Vídeo</span>
+          <h3>Albuquerque Accounting</h3>
+          <p>Série de vídeos para o perfil da contabilidade, com roteiro, edição e legendas.</p>
+        </article>
+        <article class="case soon" data-area="filme" style="order:5">
+          <div class="art"></div>
+          <span class="tag">Filmagem</span>
+          <h3>Em breve</h3>
+          <p>Vídeos institucionais e reels em fase de liberação.</p>
+        </article>
+        <h3 class="fmt-title" style="order:6">Ensaios fotográficos</h3>
+        <article class="case soon" data-area="foto" style="order:7">
+          <div class="art"></div>
+          <span class="tag">Fotografia</span>
+          <h3>Em breve</h3>
+          <p>Ensaios e fotos de produto aguardando autorização para publicação.</p>
+        </article>
+        <h3 class="fmt-title" style="order:8">Tecnologia e IA</h3>
+        <article class="case" data-area="ia marketing" style="order:9">
+          <div class="art"></div>
+          <span class="tag">IA · Tecnologia</span>
+          <h3>App Sweet Déa</h3>
+          <p>Aplicativo web para a confeitaria e escola, feito do zero em Google Apps Script com repositório no GitHub.</p>
+        </article>
+        <article class="case soon" data-area="ia" style="order:10">
+          <div class="art"></div>
+          <span class="tag">IA</span>
+          <h3>Em breve</h3>
+          <p>Automação de atendimento e rotinas de conteúdo, com caso real documentado.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Quer ver o seu trabalho aqui?</h2>
+      <p>Vamos montar o seu case com o mesmo cuidado.</p>
+      <div class="btns" style="justify-content:center"><a href="#contato" class="btn btn-ouro">Quero meu case</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<div class="page" id="sobre">
+  <section class="light" style="padding-top:140px">
+    <div class="wrap grid-2">
+      <div>
+        <img src="img/logo-principal.png" alt="Constelar Hub de Mídias" style="height:170px;width:auto;margin:-30px 0 8px -10px">
+        <span class="kicker">Sobre</span>
+        <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Um hub onde criativos se encontram.</h1>
+      </div>
+      <div>
+        <p>A Constelar Hub de Mídias reúne marketing digital, inteligência artificial, fotografia e filmagem em um só lugar. A ideia é simples: a marca não deveria precisar de cinco fornecedores desconectados para parecer coerente.</p>
+        <p>Trabalhamos com a sua história, a sua identidade e o seu público, para que cada peça pareça ter sido feita pela mesma mão.</p>
+        <p>Nosso compromisso é mostrar o processo e o resultado, sem promessas que não possamos cumprir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Como trabalhamos</span>
+      <h2>Três atitudes em tudo o que fazemos.</h2>
+      <div class="values">
+        <div class="value"><h3>Acolhedores</h3><p>Escutamos antes de propor. Linguagem clara, sem jargão, como parceiros de estratégia.</p></div>
+        <div class="value"><h3>Estratégicos</h3><p>Cada conteúdo tem objetivo, público e próximo passo. Reaproveitamos para render mais com menos esforço.</p></div>
+        <div class="value"><h3>Inspiradores</h3><p>Imagem e ritmo que fazem a marca ser lembrada. Metáforas de céu e constelação, sem exagero.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Sua marca merece brilhar.</h2>
+      <p>Conte um pouco sobre o seu negócio e vamos conversar.</p>
+      <div class="btns" style="justify-content:center"><a href="#contato" class="btn btn-ouro">Falar com a gente</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ INSIGHTS ============ -->
+<div class="page" id="insights">
+  <section style="padding-top:140px">
+    <div class="wrap">
+      <span class="kicker">Insights</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Ideias para marcas que querem brilhar.</h1>
+      <p style="max-width:640px;margin-top:16px">Textos curtos sobre marketing, IA e conteúdo, escritos a partir da prática do dia a dia.</p>
+      <div class="grid-3" style="margin-top:48px">
+        <article class="card post"><span class="meta">Marketing · Em breve</span><h3>Como transformar um material em vários formatos</h3><p>Um vídeo vira reel, carrossel e stories. Veja como planejar isso sem multiplicar o trabalho.</p></article>
+        <article class="card post"><span class="meta">IA · Em breve</span><h3>Automação que não tira o toque humano</h3><p>Quais rotinas automatizar primeiro e quais ficam com a pessoa.</p></article>
+        <article class="card post"><span class="meta">Imagem · Em breve</span><h3>Fotografia de marca: o que pedir ao fotógrafo</h3><p>Briefing simples para que a foto conte a história certa.</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTATO ============ -->
+<div class="page" id="contato">
+  <section class="light" style="padding-top:140px">
+    <div class="wrap grid-2">
+      <div class="contact-info">
+        <span class="kicker">Contato</span>
+        <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Vamos conectar suas ideias?</h1>
+        <p style="margin-top:16px">Conte o que você precisa. A conversa inicial é gratuita e você sai dela com um próximo passo claro.</p>
+        <p><strong>WhatsApp:</strong> <span id="waShow">(a definir)</span></p>
+        <p><strong>Instagram:</strong> @constelar.hubmidias</p>
+      </div>
+      <form id="contactForm">
+        <div class="row">
+          <div><label for="nome">Seu nome</label><input id="nome" required autocomplete="name"></div>
+          <div><label for="empresa">Empresa ou marca</label><input id="empresa" autocomplete="organization"></div>
+        </div>
+        <div>
+          <label for="servico">O que você precisa?</label>
+          <select id="servico">
+            <option>Marketing digital</option>
+            <option>Inteligência artificial</option>
+            <option>Fotografia</option>
+            <option>Filmagem e edição</option>
+            <option>Mais de uma frente</option>
+            <option>Ainda não sei</option>
+          </select>
+        </div>
+        <div><label for="msg">Conte um pouco do seu projeto</label><textarea id="msg"></textarea></div>
+        <div><button class="btn btn-ouro" type="submit" style="justify-self:start;border:0">Enviar pelo WhatsApp</button></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="logo-full" style="height:120px;margin:0 0 16px -8px" src="img/logo-completo-fundo-escuro.png" alt="Constelar Hub de Mídias">
+        <p>Marketing digital, inteligência artificial, fotografia e filmagem em um só hub criativo.</p>
+        <p style="color:var(--ouro);font-family:var(--serif);font-style:italic">Faça sua marca brilhar.</p>
+      </div>
+      <div>
+        <h4>Páginas</h4>
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#insights">Insights</a><a href="#contato">Contato</a>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/constelar.hubmidias" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Constelar Hub de Mídias. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // Número do WhatsApp com DDI e DDD (somente dígitos)
+  const WHATSAPP = "5511912271284";
+
+  const pages = ["inicio","servicos","portfolio","sobre","insights","contato"];
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("mainnav");
+
+  function route(){
+    const hash = (location.hash || "#inicio").replace("#","");
+    const page = pages.includes(hash) ? hash : "inicio";
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === page));
+    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.link === page));
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+
+  document.querySelectorAll(".filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(b => b.classList.toggle("on", b === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll("#cases .fmt-title").forEach(h => h.classList.toggle("hidden", f !== "all"));
+      document.querySelectorAll("#cases .case").forEach(c => {
+        const areas = c.dataset.area.split(" ");
+        c.classList.toggle("hidden", f !== "all" && !areas.includes(f));
+      });
+    });
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nome = document.getElementById("nome").value.trim();
+    const empresa = document.getElementById("empresa").value.trim();
+    const servico = document.getElementById("servico").value;
+    const msg = document.getElementById("msg").value.trim();
+    const text = `Olá! Sou ${nome}${empresa ? " (" + empresa + ")" : ""}. Interesse: ${servico}.${msg ? "\n\n" + msg : ""}`;
+    const base = WHATSAPP ? `https://wa.me/${WHATSAPP}` : "https://wa.me/";
+    window.open(`${base}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
+
+  if (WHATSAPP) document.getElementById("waShow").textContent = "+" + WHATSAPP;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
